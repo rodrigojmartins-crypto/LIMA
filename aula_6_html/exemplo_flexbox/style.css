@@ -1,169 +1,197 @@
+/* Estilos Gerais */
 body {
-    font-family: Arial, sans-serif;
-    margin: 20;
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 20px;
 }
+
 
 section {
     margin-bottom: 40px;
 }
 
+
 h2 {
-    margin-bottom: 40px;
-    padding-top: 10px;
+    margin-top: 40px;
+    border-bottom: 2px solid #2563eb;
     padding-bottom: 10px;
-    background-color: black;
-    color: white;
     text-align: center;
 }
 
-.container-flex {
-    display: flex;
-    background-color: purple;
+
+/* Ativação do grid para todos os containers e itens */
+/* Container Grid e itens Grid */
+.grid-container {
+    display: grid;
+    background-color: cyan;
+    padding: 10px;
     gap: 10px;
 }
 
-.item-flex {
-    background-color: orange;
-    padding: 20px;
-}
 
-.direcao-linha {
-    flex-direction: row;
-}
-
-.direcao-coluna {
-    flex-direction: column;
-}
-
-
-.wrap {
-    flex-wrap: wrap;
-}
-
-.nowrap {
-    flex-wrap: nowrap;
-}
-
-.justify-inicio {
-    justify-content: flex-inicio;
-}
-
-.justify-fim {
-    justify-content: flex-fim;
-}
-
-.justify-centro {
-    justify-content: center;
-}
-
-.justify-space-between {
-    justify-content: space-between;
-}
-
-.justify-space-around {
-    justify-content: space-around;
-}
-
-.justify-space-evenly {
-    justify-content: space-evenly;
-}
-
-.alinhar-items  .container-flex {
-    height: 300px;
-}
-                            
-.alinhar-stretch {
-    align-items: stretch;
-}
-
-.alinhar-inicio {
-    align-items:start;
-}
-
-.alinhar-fim {
-    align-items:end;
-}
-
-.alinhar-centro {
-    align-items: center;
-}
-
-.alinhar-baseline {
-    align-items: baseline;
-}
-
-.alinhar-conteudo {
-    align-content: center;
-    height: 600px;
-}
-
-.alinhar-conteudo .caixa {
-    flex: 0 0 30%;
-}
-
-.caixa {
-    padding: 20px;
-    text-align: center;
+.item-grid {
+    background-color: cyan;
     color: white;
+    padding: 20px;
+    font-size: 1.2em;
+    text-align: center;
+    margin: 5px;
 }
 
-.ordem-1 {
-    order: 1;
+
+/* 1. Grid Basico com linhas e colunas definidas */
+
+
+.basico {
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: 100px 100px;
 }
 
-.ordem-2 {
-    order: 2;
+
+/*2. Uso de repeat(), minmax() e fr */
+.repeat-minmax {
+    grid-template-columns: repeat(4, minmax(100px, 1fr));
+    /* 4 colunas com largura minima de 100px (manter proporcao dos itens) */
+    grid-auto-rows: 100px;
+    grid-gap: 20px;
 }
 
-.ordem-3 {
-    order: 3;
+
+/* 3. Grid Responsivo com auto-fit e minmax() */
+.auto-fit {
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    /* Ajusta o numero de colunas conforme o espaço disponivel */
+    grid-auto-rows: 100px;
+    grid-gap: 10px;
 }
 
-.exemplo-grow .item-flex {
-    flex-basis: 100px;
+
+/* 4. Grid com posicionamento de itens e sobreposiçaõ */
+.sobreposicao {
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: 100px 100px;
+    grid-gap: 10px;
 }
 
-.crescer1 {
-    flex-grow: 1;
+
+.item1 {
+    grid-column: 1 / 3;
+    /* Ocupa duas colunas */
+    grid-row: 1/3;
+    ;
+    /* Ocupa duas linhas */
 }
 
-.crescer2 {
-    flex-grow: 2;
+
+.item2 {
+    grid-column: 2 / 4;
+    grid-row: 1 / 2;
+    background-color: rgba(37, 99, 235, 0.45);
 }
 
-.alinhar-items-individuais .conteiner-flex {
-    height: 300px;
+
+.item3 {
+    grid-column: 1 / 4;
 }
 
-.self-inicio {
-    align-self:start;
+
+.item4 {
+    grid-column: 3 / 4;
 }
 
-.self-centro {
-    align-self: center;
+
+/* 5. Grid com areas nomeadas e alinhamento */
+.areas-nomeadas {
+    grid-template-areas:
+        "cabecalo cabecalho"
+        "menu conteudo"
+        "rodape rodape";
+    grid-template-columns: 1fr 2fr;
+    grid-template-rows: auto;
+    grid-gap: 10px;
 }
 
-.self-fim {
-    align-self: end;
+
+.cabecalho {
+    grid-area: cabecalho;
+    background-color: #2563eb;
 }
 
-.menu-nav{
-    display: flex;
-    justify-content: center;
-    gap: 10px;
-    background-color:black;
+
+.menu {
+    grid-area: menu;
+    background-color: #475569;
 }
 
-a {
-    text-decoration: none;
-    color:white;
-}
-a:hover{
-    background-color: white;
-    color: cyan;
+
+.conteudo {
+    grid-area: conteudo;
+    background-color: #0f766e;
 }
 
-.responsivo {
-    flex-wrap: wrap;
+
+.rodape {
+    grid-area: rodape;
+    background-color: #1d4ed8;
 }
 
+
+.grid-alinhado {
+    grid-template-columns: repeat(2, 1fr);
+    grid-gap: 10px;
+}
+
+
+.subgrid-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-gap: 5px;
+}
+
+
+.subitem-grid {
+    background-color: #ff9800;
+    padding: 10px;
+    color: #fff;
+}
+
+
+.layout-pagina {
+    grid-template-areas:
+        "header header header"
+        "nav main aside"
+        "footer footer footer";
+    grid-template-columns: 1fr 2fr 1fr;
+    grid-template-rows: auto 1fr auto;
+    height: 500px;
+    grid-gap: 10px;
+}
+
+
+.layout-pagina .header {
+    grid-area: header;
+    background-color: #3f51b5;
+}
+
+
+.layout-pagina .nav {
+    grid-area: nav;
+    background-color: #f44336;
+}
+
+
+.layout-pagina .main {
+    grid-area: main;
+    background-color: #2196f3;
+}
+
+
+.layout-pagina .aside {
+    grid-area: aside;
+    background-color: #ff9800;
+}
+
+
+.layout-pagina .footer {
+    grid-area: footer;
+    background-color: #4caf50;
+}
