@@ -1,0 +1,64 @@
+button {
+    background-color:blue;
+    color: white;
+    transition: background-color 1s ease;
+    border: none;
+}
+
+button:hover {
+    background-color: darkblue;
+    transform: scale(1.2);
+}
+
+@keyframes piscar {
+    0% { opacity: 1 }
+    50% { opacity: 0 }
+    100% { opacity: 1 }
+}
+
+div {
+    animation: piscar 3s infinite;
+    width: 100px;
+    height: 100px;
+    background-color: green;
+    text-align: center;
+    color: white;
+}
+
+img:hover {
+    transform: rotate(1000000deg);
+    transition: transform 1500s;
+}
+
+div:hover {
+    transform: translate(50px, 20px);
+}
+
+#div1 {
+    background: linear-gradient(to right, red, yellow);
+}
+
+#div2 {
+    background: radial-gradient(circle, blue, white);
+}
+
+img {
+    opacity: 0.7;
+}
+
+div {
+    border: 10px;
+}
+
+img {
+    border-radius: 50%;
+}
+
+@keyframes infinito {
+    from {transform: rotate(0deg);}
+    to {transform: rotate(360deg);}
+}
+
+img :hover {
+    animation: infinite 0.5 linear infinite;
+}
