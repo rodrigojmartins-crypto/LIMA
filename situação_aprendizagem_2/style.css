@@ -1,0 +1,107 @@
+
+body {
+    background-color: #0b192e;
+    color: white;
+    font-family: Arial;
+    margin: 0;
+}
+
+header {
+    background-color: #142d4e;
+    padding: 20px;
+    text-align: center;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    background-color:rgb(67, 28, 103);
+    overflow: hidden;
+}
+li {
+    float: left;
+}
+a {
+    display: block;
+    color: white;
+    padding: 14px 20px;
+    text-decoration: none;
+}
+a:hover {
+    background-color:#0a62b3;
+    color: yellow;
+}
+
+a {
+    color: white;
+    text-decoration: none;
+}
+
+a:hover {
+    color: #70baff;
+}
+
+h1 {
+    color: #70baff;
+}
+
+main {
+    width: 80%;
+    margin: 30px auto;
+}
+
+section {
+    background-color: #142d4e;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+}
+
+img {
+    width: 130px;
+}
+
+h2 {
+    color: #70baff;
+}
+
+p {
+    line-height: 1.6;
+    text-align: justify;
+    color: #dddddd;
+}
+
+button {
+    text-align: center;
+    background-color:rgb(94, 94, 251);
+    color: white;
+    transition: background-color 2s ease;
+    border: none;
+}
+
+button:hover {
+    text-align: center;
+    background-color: darkblue;
+}
+
+img {
+    opacity: 0.8;
+}
+
+img {
+    border-radius: 30%;
+}
+
+@keyframes piscar {
+    0% { opacity: 1 }
+    50% { opacity: 0 }
+    100% { opacity: 1 }
+}
+
+footer p {
+    animation: piscar 3s infinite;
+    background-color: rgb(34, 34, 94);
+    text-align: center;
+    color: white;
+}

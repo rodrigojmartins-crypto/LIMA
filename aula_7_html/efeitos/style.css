@@ -1,7 +1,7 @@
 button {
     background-color:blue;
     color: white;
-    transition: background-color 1s ease;
+    transition: background-color 2s ease;
     border: none;
 }
 
